@@ -1,3 +1,5 @@
+<img src="docs/logo.png" width="96" alt="KeepUp logo: a map arrow with sound waves">
+
 # KeepUp
 
 **KeepUp fixes Android Auto lag in cars where the picture falls further and further behind the sound.**
@@ -33,7 +35,7 @@ Tried another car or phone? Please reply in the [MG EVs forum thread](https://ww
 
 You need **Android 11 or later** and a Wi-Fi connection. Setup takes a few minutes.
 
-**Prefer to watch first?** [This 2-minute video](https://www.youtube.com/watch?v=JdpyNbKT-ns) shows the full setup, then the car screen with KeepUp on.
+**Prefer to watch first?** [This 2-minute video](https://www.youtube.com/watch?v=JdpyNbKT-ns) shows the full setup, then the car screen with KeepUp on. It was made with version 0.2, so the screens look different now, but the steps are the same.
 
 ### Before you start: expect a Google warning
 
@@ -58,7 +60,7 @@ Skip this if you already have them.
 
 You have about 3 minutes from the first step. If time runs out, start again.
 
-1. Connect to Wi-Fi, then tap **1. Start setup**. Allow notifications if asked.
+1. Connect to Wi-Fi, then go through KeepUp's steps and tap **Start setup**. Allow notifications if asked.
 2. In Developer options, turn on **Wireless debugging**, then tap its **name** to open it.
 3. Tap **Pair device with pairing code**. Leave the 6-digit code on screen.
 4. Pull down your notifications, tap **Enter code** on the KeepUp notification, and type the code. If you can't see the button, expand the notification.
@@ -68,32 +70,47 @@ You have about 3 minutes from the first step. If time runs out, start again.
 
 **Don't skip this.** Android won't start the helper automatically until you have opened it.
 
-1. Go back to KeepUp and tap **Open helper to finish**.
-2. If Android shows a permission screen, tap **Continue**.
-3. Check that **Permission** says **allowed** and the switch is on.
+1. Go back to KeepUp and tap **Open helper**.
+2. If Android shows a permission screen, tap **Continue**. If it says the app was built for an older version of Android, tap **OK**.
+3. Check that the top of the screen says **Ready**.
 
 ### 5. Tidy up and test
 
 1. Turn **Wireless debugging** off. KeepUp only needs it during setup. If Android says "Please enable developer options first", it's already off and there's nothing to do.
 2. Connect your phone to the car. While parked, move the map around for 30 seconds and check that it keeps up.
-3. Open the helper. **Phone's highest rate** should say **30.0**. After you unplug, it should go back to your normal rate.
+3. Open the helper. It should say **Limit is on**. After you unplug, it should go back to your normal rate.
+
+### Optional: limit the phone all the time
+
+The helper normally limits the phone only while Android Auto is connected, which suits most people. If it doesn't notice your car, or the phone stays in the car, open the helper and choose **All the time**.
+
+Scrolling, games and videos on the phone will look less smooth. To go back, choose **Only with Android Auto**.
+
+**You won't be stuck at 30.** The limit is removed if you uninstall KeepUp or remove the helper.
+
+## Update from an earlier version
+
+1. Install the new KeepUp over the old one.
+2. Open it. If it says a newer helper is available, tap **Update helper** and follow the setup steps again. You only need this for the **All the time** choice, and your settings are kept.
 
 ## Something not working?
 
 | Problem | Try this |
 |---|---|
 | No **Enter code** button | It only appears while the 6-digit code is on screen. Check that Wi-Fi is on, and tap **Pair device with pairing code** again. |
-| "Setup timed out" | Tap **Start setup** again and use the new code. |
+| "Setup timed out" | Tap **Try again** and use the new code. |
 | "Play Protect blocked the helper" | See [Expect a Google warning](#before-you-start-expect-a-google-warning). |
-| KeepUp says "Not finished yet" | Open the helper once. This also happens after **Force stop**. |
-| Helper shows 30.0 but the map still lags | Your car may have a different problem. Please open an issue. |
-| Helper doesn't change to 30.0 | Check that its switch is on and **Permission** says **allowed**. Your phone may not support this setting. |
+| KeepUp says "One last step" | Open the helper once. This also happens after **Force stop**. |
+| Helper says "Limit is on" but the map still lags | Your car may have a different problem. Please open an issue. |
+| Helper doesn't say "Limit is on" in the car | Open the helper. Check that **Never** isn't chosen, and allow the permission if it asks. If it says "Not limited", your phone may not support this setting. |
 
 ## Uninstall
 
 1. Unplug from the car.
 2. In KeepUp, tap **Remove helper**, then uninstall KeepUp.
 3. Check **Smooth display**, or your phone's similar option, under **Settings > Display**. Android resets the refresh rate to the phone's default when the helper is removed.
+
+If you uninstall only KeepUp, the helper stays on the phone and keeps working with Android Auto, but an **All the time** limit is switched off.
 
 ## Computer method (no app)
 
@@ -205,7 +222,7 @@ KeepUp is two small apps:
 | App | What it does |
 |---|---|
 | **KeepUp** ([`app/`](app)) | Guides the setup. It pairs with your phone's own Wireless debugging service, installs the helper, and gives it permission to change system settings. |
-| **KeepUp helper** ([`helper/`](helper)) | Android starts it when Android Auto connects or disconnects. It saves your current `peak_refresh_rate`, sets it to 30, and restores it afterwards. |
+| **KeepUp helper** ([`helper/`](helper)) | Android starts it when Android Auto connects or disconnects. It saves your current `peak_refresh_rate`, sets it to 30, and restores it afterwards. It can also keep the limit on all the time. |
 
 **Why a separate helper?** Android refuses to let apps built for Android 6 or later change `peak_refresh_rate`. The helper is built for Android 5.1 (target SDK 22), where it's still allowed. Recent Android versions also block installing apps that old in the normal way, which is why setup uses Wireless debugging. A future Android version could stop this from working.
 

@@ -13,8 +13,8 @@
   <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" tools:node="remove"/>
   <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" tools:node="remove"/>
   <queries><package android:name="io.github.bgkavinga.keepup.helper"/></queries>
-  <application android:label="KeepUp" android:allowBackup="false" android:icon="@android:drawable/ic_menu_directions"
-      android:theme="@android:style/Theme.DeviceDefault.DayNight">
+  <application android:label="KeepUp" android:allowBackup="false" android:icon="@mipmap/ic_launcher"
+      android:theme="@style/KeepUpTheme">
     <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTop">
       <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
     </activity>

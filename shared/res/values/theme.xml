@@ -1,0 +1,11 @@
+<resources>
+  <color name="keepup_background">#F4F9F6</color>
+  <style name="KeepUpTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+    <item name="android:colorAccent">#0B6B57</item>
+    <item name="android:windowBackground">@color/keepup_background</item>
+    <item name="android:statusBarColor">@color/keepup_background</item>
+    <item name="android:navigationBarColor">@color/keepup_background</item>
+    <item name="android:windowLightStatusBar">true</item>
+    <item name="android:windowLightNavigationBar">true</item>
+  </style>
+</resources>

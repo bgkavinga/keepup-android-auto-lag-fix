@@ -1,8 +1,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
   <uses-permission android:name="android.permission.WRITE_SETTINGS"/>
   <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
-  <application android:label="KeepUp helper" android:allowBackup="false" android:theme="@android:style/Theme.DeviceDefault">
-    <activity android:name=".StatusActivity" android:exported="true">
+  <application android:label="KeepUp helper" android:allowBackup="false" android:icon="@mipmap/ic_launcher"
+      android:theme="@style/KeepUpTheme">
+    <!-- Without resizeableActivity, Android puts black bars around apps this old on tall screens. -->
+    <activity android:name=".StatusActivity" android:exported="true" android:resizeableActivity="true">
       <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
     </activity>
     <!-- Works from the manifest because of the old target SDK, so no background service is needed. -->
@@ -10,6 +12,8 @@
       <intent-filter><action android:name="androidx.car.app.connection.action.CAR_CONNECTION_UPDATED"/></intent-filter>
       <intent-filter><action android:name="android.intent.action.BOOT_COMPLETED"/></intent-filter>
       <intent-filter><action android:name="android.intent.action.MY_PACKAGE_REPLACED"/></intent-filter>
+      <!-- If KeepUp itself is uninstalled, stop limiting all the time. -->
+      <intent-filter><action android:name="android.intent.action.PACKAGE_FULLY_REMOVED"/><data android:scheme="package"/></intent-filter>
     </receiver>
   </application>
 </manifest>

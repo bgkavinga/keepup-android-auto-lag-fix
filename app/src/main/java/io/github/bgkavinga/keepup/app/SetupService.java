@@ -26,8 +26,9 @@ import io.github.muntashirakon.adb.android.AdbMdns;
 /** Finds this phone's pairing service, takes the code from a notification, and installs the helper. */
 public class SetupService extends Service {
     static final String TAG = "KeepUpSetup", HELPER = "io.github.bgkavinga.keepup.helper";
+    static final int HELPER_VERSION = 2;
     static volatile String status = "";
-    static volatile boolean finished;
+    static volatile boolean running;
     private static final String CHANNEL = "setup", CODE = "code", ACTION_CODE = "code";
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private AdbMdns finder;
@@ -54,7 +55,7 @@ public class SetupService extends Service {
             working = true;
             worker.execute(() -> setup(host, port, code));
         } else {
-            finished = false;
+            running = true;
             status = "Waiting for the pairing code screen.";
             find();
         }
@@ -94,8 +95,7 @@ public class SetupService extends Service {
             if (!out.contains("Success")) throw new IOException("Android refused the helper: " + out);
             out = adb.run("appops set --user " + user + " " + HELPER + " WRITE_SETTINGS allow", null);
             if (!out.isEmpty()) Log.w(TAG, "appops: " + out);
-            finished = true;
-            end("Not finished yet: tap here, then open the helper once.");
+            end("Almost done: tap here, then open the helper once.");
         } catch (Throwable e) {
             Log.e(TAG, "setup failed", e);
             String m = e.getMessage();
@@ -120,6 +120,7 @@ public class SetupService extends Service {
     private void end(String text) {
         status = text;
         working = false;
+        running = false;
         stopForeground(STOP_FOREGROUND_REMOVE);
         getSystemService(NotificationManager.class).notify(2, note("KeepUp setup", text, false));
         stopSelf();
@@ -132,7 +133,7 @@ public class SetupService extends Service {
 
     private Notification note(String title, String text, boolean ask) {
         PendingIntent open = PendingIntent.getActivity(this, 0, new Intent(this, MainActivity.class), PendingIntent.FLAG_IMMUTABLE);
-        Notification.Builder b = new Notification.Builder(this, CHANNEL).setSmallIcon(android.R.drawable.ic_menu_directions)
+        Notification.Builder b = new Notification.Builder(this, CHANNEL).setSmallIcon(R.drawable.ic_stat_keepup).setColor(0xFF0B6B57)
                 .setContentTitle(title).setContentText(text).setStyle(new Notification.BigTextStyle().bigText(text))
                 .setContentIntent(open).setAutoCancel(true).setOnlyAlertOnce(!ask);
         if (ask) {
@@ -148,6 +149,7 @@ public class SetupService extends Service {
     @Override public void onTimeout(int startId) { end("Setup timed out after 3 minutes. Tap Start setup to try again."); }
 
     @Override public void onDestroy() {
+        running = false;
         if (finder != null) finder.stop();
         worker.shutdown();
     }
