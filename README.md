@@ -33,6 +33,8 @@ Tried another car or phone? Please [open an issue](../../issues) with your car, 
 
 You need **Android 11 or later** and a Wi-Fi connection. Setup takes a few minutes.
 
+**Prefer to watch first?** [This 2-minute video](https://www.youtube.com/watch?v=JdpyNbKT-ns) shows the full setup, then the car screen with KeepUp on.
+
 ### Before you start: expect a Google warning
 
 When the helper is installed, Google Play Protect will probably say **"Unsafe app blocked"**. KeepUp's helper is new to Google, and it is built in an old style because Android doesn't let newer apps change this setting ([why](#how-it-works)).
