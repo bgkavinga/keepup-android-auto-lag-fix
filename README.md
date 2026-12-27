@@ -185,6 +185,8 @@ Android only accepts updates signed with the same key, so use one private key fo
 
 ## What causes the lag?
 
+<img src="docs/keepup-explained.png" width="540" alt="Two-part illustration. The problem: the phone sends 60 pictures a second but the car shows about 30, so pictures pile up and the map falls behind the voice. The fix: KeepUp limits the phone to 30 a second, so nothing piles up and the map matches the voice.">
+
 In the car we tested:
 
 1. The car offers Android Auto video only at **60 pictures a second**, whatever the picture size.
