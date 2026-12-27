@@ -67,7 +67,7 @@ public class MainActivity extends Activity {
             text("Play Protect will probably say \"Unsafe app blocked\" when the helper is installed. Google doesn't know the helper, and it is built in an old style because newer apps aren't allowed to change this setting.\n\nThe helper changes one setting, your screen's highest refresh rate. It has no internet or location access.\n\nOnly continue if you trust where you got this app. If you do, choose More details, then Install anyway. If you're not sure, stop here: nothing has been changed.", 16);
             text("Connect to Wi-Fi, then start here:", 16);
             button("1. Start setup", this::start);
-            text("This opens Developer options and adds an KeepUp notification. If asked, allow notifications: that is where you type the code.", 16);
+            text("This opens Developer options and adds a KeepUp notification. If asked, allow notifications: that is where you type the code.", 16);
             text("2. In Developer options, turn on Wireless debugging, then tap its name to open it.\n\n3. Tap \"Pair device with pairing code\" and leave the code on screen.\n\n4. While the code is showing, pull down your notifications, tap Enter code on the KeepUp one, and type the 6 digits. The button only appears while the code is on screen.\n\nYou have about 3 minutes. If it runs out, start again.", 16);
             text("This lets the app install its small helper, which Android doesn't allow any other way. The access key is deleted when setup ends.", 14);
         } else if (page.equals("open")) {
@@ -76,7 +76,7 @@ public class MainActivity extends Activity {
             button("Open helper to finish", this::helper);
         } else {
             text("Setup finished", 28);
-            text("The helper now works by itself when Android Auto connects. Don't use Force stop on it, or you will need to open it again.\n\nYou can turn Wireless debugging off. It isn't needed any more.", 16);
+            text("The helper now works by itself when Android Auto connects. Don't use Force stop on it, or you will need to open it again.\n\nKeepUp doesn't need Wireless debugging any more, so you can turn it off below.\n\nIf Android says \"Please enable developer options first\", Wireless debugging is already off. There's nothing left to do, so don't turn Developer options back on.", 16);
             button("Open helper", this::helper);
             button("Turn off Wireless debugging", this::developer);
             button("Remove helper", () -> open(new Intent(Intent.ACTION_DELETE, Uri.parse("package:" + SetupService.HELPER))));

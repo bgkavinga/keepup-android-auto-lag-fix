@@ -72,7 +72,7 @@ You have about 3 minutes from the first step. If time runs out, start again.
 
 ### 5. Tidy up and test
 
-1. Turn **Wireless debugging** off. KeepUp only needs it during setup.
+1. Turn **Wireless debugging** off. KeepUp only needs it during setup. If Android says "Please enable developer options first", it's already off and there's nothing to do.
 2. Connect your phone to the car. While parked, move the map around for 30 seconds and check that it keeps up.
 3. Open the helper. **Phone's highest rate** should say **30.0**. After you unplug, it should go back to your normal rate.
 
@@ -211,6 +211,7 @@ KeepUp is two small apps:
 
 - **The helper has no internet access.** It can change system settings and start after a restart, and that's all.
 - **KeepUp uses its network permission only** to find and connect to your phone's own Wireless debugging service.
+- **KeepUp can ask to uninstall apps**, which it uses only for the **Remove helper** button. Android always asks you to confirm.
 - **The pairing key is kept only in memory** and is gone when setup ends. Your phone may still list "KeepUp setup" under **Wireless debugging > Paired devices**, where you can remove it.
 - Neither app uses your location, contacts or files.
 

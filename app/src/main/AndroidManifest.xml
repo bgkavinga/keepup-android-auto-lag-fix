@@ -6,6 +6,8 @@
   <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE"/>
   <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
   <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+  <!-- Lets "Remove helper" open Android's own uninstall screen, where the user confirms. -->
+  <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES"/>
   <!-- Added automatically because a library declares no target SDK. KeepUp does not use them. -->
   <uses-permission android:name="android.permission.READ_PHONE_STATE" tools:node="remove"/>
   <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" tools:node="remove"/>
