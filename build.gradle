@@ -1,0 +1,7 @@
+plugins { id 'com.android.application' version '9.5.3' apply false }
+
+// Release builds are signed only if keystore.properties exists. See README.md, "Make a release build".
+def signing = new Properties()
+def signingFile = rootProject.file('keystore.properties')
+if (signingFile.exists()) signingFile.withInputStream { signing.load(it) }
+ext.releaseSigning = signing

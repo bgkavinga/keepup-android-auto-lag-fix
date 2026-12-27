@@ -1,0 +1,26 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace = 'io.github.bgkavinga.keepup.helper'
+    compileSdk = 37
+    enableKotlin = false
+    defaultConfig {
+        applicationId = 'io.github.bgkavinga.keepup.helper'
+        minSdk = 23
+        // Deliberate: Android refuses to let apps with a newer target change peak_refresh_rate.
+        targetSdk = 22
+        versionCode = 1
+        versionName = '0.1'
+    }
+    signingConfigs {
+        if (!rootProject.ext.releaseSigning.isEmpty()) release {
+            storeFile = rootProject.file(rootProject.ext.releaseSigning.storeFile)
+            storePassword = rootProject.ext.releaseSigning.storePassword
+            keyAlias = rootProject.ext.releaseSigning.keyAlias
+            keyPassword = rootProject.ext.releaseSigning.keyPassword
+        }
+    }
+    buildTypes { release { signingConfig = signingConfigs.findByName("release") } }
+    compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
+    lint { disable += ['ExpiredTargetSdkVersion', 'OldTargetApi'] }
+}

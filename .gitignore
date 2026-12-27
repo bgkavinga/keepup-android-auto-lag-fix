@@ -1,0 +1,16 @@
+.gradle/
+.kotlin/
+build/
+local.properties
+.idea/
+*.iml
+
+# Signing keys must never be published
+*.keystore
+*.jks
+keystore.properties
+
+# Logs and recordings can show where you live
+*.log
+*.logcat
+*.mp4

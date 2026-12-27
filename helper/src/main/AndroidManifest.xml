@@ -1,0 +1,15 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <uses-permission android:name="android.permission.WRITE_SETTINGS"/>
+  <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+  <application android:label="KeepUp helper" android:allowBackup="false" android:theme="@android:style/Theme.DeviceDefault">
+    <activity android:name=".StatusActivity" android:exported="true">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity>
+    <!-- Works from the manifest because of the old target SDK, so no background service is needed. -->
+    <receiver android:name=".EventReceiver" android:exported="true">
+      <intent-filter><action android:name="androidx.car.app.connection.action.CAR_CONNECTION_UPDATED"/></intent-filter>
+      <intent-filter><action android:name="android.intent.action.BOOT_COMPLETED"/></intent-filter>
+      <intent-filter><action android:name="android.intent.action.MY_PACKAGE_REPLACED"/></intent-filter>
+    </receiver>
+  </application>
+</manifest>
