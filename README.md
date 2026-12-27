@@ -25,7 +25,7 @@ It's likely to help if **all** of these are true:
 
 | Car | Phone | Android | Result |
 |---|---|---|---|
-| MG4 Urban, Australia, 2026 (software SWI227-29176-1100R33) | Pixel 7 Pro | 17 | Lag gone at 1080p, while parked |
+| MG4 Urban, Australia, 2026 (software SWI227-29176-1100R33) | Pixel 7 Pro | 17 | Lag gone at 1080p, while parked. Still works after restarting the phone |
 
 Tried another car or phone? Please reply in the [MG EVs forum thread](https://www.mgevs.com/threads/android-auto-picture-lagging-behind-the-sound-what-i-found-and-a-free-app-that-fixed-mine.29436/) or [open an issue](../../issues) here with your car, its software version, your phone, your Android version, and whether it helped. **Before attaching a screenshot or video, check that it doesn't show your home or recent destinations.**
 
