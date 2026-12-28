@@ -11,7 +11,7 @@ If your map shows a turn after you've already passed it, but the voice direction
 - No ads, tracking or accounts
 
 > [!WARNING]
-> **This is an early test version.** It has been tested on one phone and one car, while parked. Follow voice directions until you have checked, while parked, that the map keeps up in your car.
+> **This is an early test version.** It has been tested on one phone and one car, including a 2-hour drive with Google Maps. Follow voice directions until you have checked, while parked, that the map keeps up in your car.
 
 ## Will it help my car?
 
