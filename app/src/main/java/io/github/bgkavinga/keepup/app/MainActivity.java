@@ -4,7 +4,6 @@ import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Intent;
-import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
@@ -33,6 +32,7 @@ public class MainActivity extends Activity {
     private boolean updating;
     private String shown = "";
     private Object back;
+    private Bundle info;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -46,7 +46,11 @@ public class MainActivity extends Activity {
         b.putBoolean("updating", updating);
     }
 
-    @Override protected void onResume() { super.onResume(); handler.post(tick); }
+    @Override protected void onResume() {
+        super.onResume();
+        info = Info.helper(this);
+        handler.post(tick);
+    }
     @Override protected void onPause() { super.onPause(); handler.removeCallbacks(tick); }
 
     private void refresh() {
@@ -55,7 +59,7 @@ public class MainActivity extends Activity {
         if (!old && updating) { updating = false; step = WELCOME; }
         String page = !helper || updating ? "setup" + step : stopped() ? "open" : old ? "update" : "ready";
         // Redraw only when something changed, so the page doesn't jump while someone is reading.
-        String now = page + (page.equals("setup" + PAIR) ? SetupService.status + SetupService.running : "");
+        String now = page + (page.equals("setup" + PAIR) ? SetupService.status + SetupService.running : "") + Info.limitIgnored(info);
         if (now.equals(shown)) return;
         shown = now;
         ui.clear(true);
@@ -78,6 +82,7 @@ public class MainActivity extends Activity {
         ui.bullet(c, "Connect your phone to Wi-Fi");
         ui.small(ui.page, "Tested so far on one Pixel 7 Pro with an MG4 Urban. It may not help other cars or phones.");
         ui.primary(ui.actions, "Get started", () -> go(WARNING));
+        ui.quiet(ui.actions, "Test my car for lag first", this::lagTest);
     }
 
     private void warning() {
@@ -143,23 +148,29 @@ public class MainActivity extends Activity {
     }
 
     private void ready(boolean update) {
-        ui.status(Ui.GOOD, "KeepUp is set up", "It works by itself whenever Android Auto connects. You don't need to open this app again.");
+        if (Info.limitIgnored(info)) ui.status(Ui.WARN, "Your phone ignores the limit", "KeepUp is set up, but your phone doesn't slow down when asked, so it probably won't fix the lag. Please share a report.");
+        else ui.status(Ui.GOOD, "KeepUp is set up", "It works by itself whenever Android Auto connects. You don't need to open this app again.");
         if (update) {
             ViewGroup c = ui.card();
             ui.title(c, "Helper update available");
-            ui.body(c, "Adds a choice to limit the phone all the time, and a clearer screen. The lag fix is the same, so you can skip this.");
+            ui.body(c, "Adds a check that your phone really accepts the limit, a connection history, and a choice to limit the phone all the time. The lag fix is the same, so you can skip this.");
             ui.secondary(c, "Update helper", () -> { updating = true; SetupService.status = ""; go(WARNING); });
         }
         ViewGroup c = ui.card();
         ui.title(c, "Check it in your car");
-        ui.body(c, "While parked, drag the map around for 30 seconds. It should keep up with your finger. Until you've checked, follow the voice directions.");
+        ui.body(c, "While parked, use the lag test to see if the map keeps up. Until you've checked, follow the voice directions.");
+        ui.secondary(c, "Start the lag test", this::lagTest);
+        c = ui.card();
+        ui.title(c, "Help other owners");
+        ui.body(c, "Whether it worked or not, a short report helps show which cars and phones KeepUp works with.");
+        ui.secondary(c, "Share a report", () -> open(new Intent(this, ReportActivity.class)));
         c = ui.card();
         ui.title(c, "Turn off Wireless debugging");
         ui.body(c, "It's only needed during setup. If Android says \"Please enable developer options first\", it's already off.");
         ui.secondary(c, "Open Developer options", this::developer);
         c = ui.card();
-        ui.title(c, "When to limit the phone");
-        ui.body(c, update ? "Turn the limit on or off in the helper." : "Choose in the helper: only while Android Auto is connected, all the time, or never.");
+        ui.title(c, "Helper");
+        ui.body(c, update ? "Turn the limit on or off." : "Choose when to limit the phone, check that your phone accepts the limit, and see your connection history.");
         ui.secondary(c, "Open helper", this::helper);
         c = ui.card();
         ui.title(c, "Uninstall");
@@ -168,6 +179,8 @@ public class MainActivity extends Activity {
         ui.small(ui.page, "Don't use Force stop on the helper, or you'll need to open it again.");
         ui.quiet(ui.page, "Help and feedback", () -> open(new Intent(Intent.ACTION_VIEW, Uri.parse(HELP))));
     }
+
+    private void lagTest() { open(new Intent(this, LagTestActivity.class)); }
 
     private void go(int to) { step = to; refresh(); }
 
@@ -199,11 +212,7 @@ public class MainActivity extends Activity {
 
     /** Android won't wake an app that has never been opened, or that was force stopped. */
     private boolean stopped() {
-        try {
-            return (getPackageManager().getApplicationInfo(SetupService.HELPER, 0).flags & ApplicationInfo.FLAG_STOPPED) != 0;
-        } catch (PackageManager.NameNotFoundException e) {
-            return false;
-        }
+        return Info.stopped(this);
     }
 
     /** The helper inside this app always has the version number set in helper/build.gradle. */

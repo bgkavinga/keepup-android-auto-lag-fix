@@ -7,6 +7,8 @@
     <activity android:name=".StatusActivity" android:exported="true" android:resizeableActivity="true">
       <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
     </activity>
+    <!-- Checks that the caller is signed with the same key. -->
+    <provider android:name=".InfoProvider" android:authorities="io.github.bgkavinga.keepup.helper.info" android:exported="true"/>
     <!-- Works from the manifest because of the old target SDK, so no background service is needed. -->
     <receiver android:name=".EventReceiver" android:exported="true">
       <intent-filter><action android:name="androidx.car.app.connection.action.CAR_CONNECTION_UPDATED"/></intent-filter>

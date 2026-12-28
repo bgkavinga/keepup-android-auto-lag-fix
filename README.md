@@ -21,7 +21,7 @@ It's likely to help if **all** of these are true:
 - The lag **grows** while the map is moving, and **clears** after about a minute on a still screen, such as the app menu.
 - It happens with a cable and with more than one phone.
 
-**Quick test, while parked:** move the map around with your finger for 30 seconds, then let go. If the car's map keeps moving for several seconds afterwards, you probably have this problem.
+**Quick test, while parked:** move the map around with your finger for 30 seconds, then let go. If the car's map keeps moving for several seconds afterwards, you probably have this problem. KeepUp can also time it for you: install it, then tap **Test my car for lag first**.
 
 ### Tested so far
 
@@ -29,7 +29,7 @@ It's likely to help if **all** of these are true:
 |---|---|---|---|
 | MG4 Urban, Australia, 2026 (software SWI227-29176-1100R33) | Pixel 7 Pro | 17 | Lag gone at 1080p. No lag on a 2-hour drive with Google Maps. Still works after restarting the phone |
 
-Tried another car or phone? Please reply in the [MG EVs forum thread](https://www.mgevs.com/threads/android-auto-picture-lagging-behind-the-sound-what-i-found-and-a-free-app-that-fixed-mine.29436/) or [open an issue](../../issues) here with your car, its software version, your phone, your Android version, and whether it helped. **Before attaching a screenshot or video, check that it doesn't show your home or recent destinations.**
+Tried another car or phone? Please reply in the [MG EVs forum thread](https://www.mgevs.com/threads/android-auto-picture-lagging-behind-the-sound-what-i-found-and-a-free-app-that-fixed-mine.29436/) or [open an issue](../../issues) here. **Share a report** in KeepUp writes most of it for you. Please include your car, its software version, your phone, your Android version, and whether it helped. **Before attaching a screenshot or video, check that it doesn't show your home or recent destinations.**
 
 ## Install
 
@@ -72,12 +72,12 @@ You have about 3 minutes from the first step. If time runs out, start again.
 
 1. Go back to KeepUp and tap **Open helper**.
 2. If Android shows a permission screen, tap **Continue**. If it says the app was built for an older version of Android, tap **OK**.
-3. Check that the top of the screen says **Ready**.
+3. Check that the top of the screen says **Ready**, then tap **Check the limit**. It takes about 2 seconds and tells you whether your phone really slows down.
 
 ### 5. Tidy up and test
 
 1. Turn **Wireless debugging** off. KeepUp only needs it during setup. If Android says "Please enable developer options first", it's already off and there's nothing to do.
-2. Connect your phone to the car. While parked, move the map around for 30 seconds and check that it keeps up.
+2. Connect your phone to the car. While parked, tap **Start the lag test** in KeepUp to check that the map keeps up.
 3. Open the helper. It should say **Limit is on**. After you unplug, it should go back to your normal rate.
 
 ### Optional: limit the phone all the time
@@ -91,7 +91,7 @@ Scrolling, games and videos on the phone will look less smooth. To go back, choo
 ## Update from an earlier version
 
 1. Install the new KeepUp over the old one.
-2. Open it. If it says a newer helper is available, tap **Update helper** and follow the setup steps again. You only need this for the **All the time** choice, and your settings are kept.
+2. Open it. If it says a newer helper is available, tap **Update helper** and follow the setup steps again. You only need this for the newer helper features, such as **Check the limit**, **Connection history** and **All the time**. Your settings are kept.
 
 ## Something not working?
 
@@ -101,6 +101,8 @@ Scrolling, games and videos on the phone will look less smooth. To go back, choo
 | "Setup timed out" | Tap **Try again** and use the new code. |
 | "Play Protect blocked the helper" | See [Expect a Google warning](#before-you-start-expect-a-google-warning). |
 | KeepUp says "One last step" | Open the helper once. This also happens after **Force stop**. |
+| Helper says "Your phone ignores the limit" | Your phone saved the setting but didn't slow down, so KeepUp probably won't help. Please share a report. |
+| Android Auto keeps disconnecting | KeepUp doesn't fix this, but **Connection history** in the helper shows how often it happens. Try another cable and compare. |
 | Helper says "Limit is on" but the map still lags | Your car may have a different problem. Please open an issue. |
 | Helper doesn't say "Limit is on" in the car | Open the helper. Check that **Never** isn't chosen, and allow the permission if it asks. If it says "Not limited", your phone may not support this setting. |
 
@@ -234,6 +236,8 @@ KeepUp is two small apps:
 - **KeepUp uses its network permission only** to find and connect to your phone's own Wireless debugging service.
 - **KeepUp can ask to uninstall apps**, which it uses only for the **Remove helper** button. Android always asks you to confirm.
 - **The pairing key is kept only in memory** and is gone when setup ends. Your phone may still list "KeepUp setup" under **Wireless debugging > Paired devices**, where you can remove it.
+- **Connection history stays on your phone.** The helper keeps the start and end times of your last 40 Android Auto connections, with no locations. You can clear it at any time.
+- **Reports are only sent if you share them.** You can read and change all of the text first. It includes your phone model, app versions, test results and how many times Android Auto connected in the last 7 days, but not when.
 - Neither app uses your location, contacts or files.
 
 ## Licence

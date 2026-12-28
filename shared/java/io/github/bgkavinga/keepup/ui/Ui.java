@@ -7,6 +7,7 @@ import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.os.Build;
+import android.text.InputType;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.style.StyleSpan;
@@ -14,6 +15,7 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -87,6 +89,28 @@ public final class Ui {
     public TextView title(ViewGroup in, String s) { TextView t = label(s, 18, text, true); heading(t); add(in, t, 8); return t; }
     public TextView body(ViewGroup in, String s) { TextView t = label(s, 16, text, false); add(in, t, 14); return t; }
     public TextView small(ViewGroup in, String s) { TextView t = label(s, 14, muted, false); add(in, t, 12); return t; }
+
+    /** A large number in the middle of the page. */
+    public TextView big(String s) {
+        TextView t = label(s, 88, primary, true);
+        t.setGravity(Gravity.CENTER);
+        add(page, t, 12);
+        return t;
+    }
+
+    /** A box of text the user can change. */
+    public EditText input(String name) {
+        EditText e = new EditText(a);
+        e.setContentDescription(name);
+        e.setTextSize(16);
+        e.setTextColor(text);
+        e.setGravity(Gravity.TOP);
+        e.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+        e.setPadding(dp(16), dp(16), dp(16), dp(16));
+        e.setBackground(shape(surface, 20, outline));
+        add(page, e, 12);
+        return e;
+    }
 
     /** A numbered instruction. */
     public void step(ViewGroup in, int number, CharSequence s) {

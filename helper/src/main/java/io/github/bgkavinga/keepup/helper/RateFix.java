@@ -76,6 +76,18 @@ final class RateFix {
         }
     }
 
+    /** Turns the limit on for a moment so the helper can check that the phone obeys it. */
+    static synchronized boolean beginCheck(Context c) {
+        if (!Settings.System.canWrite(c)) return false;
+        limit(c);
+        return LIMIT.equals(current(c));
+    }
+
+    static synchronized void endCheck(Context c) {
+        int mode = mode(c);
+        if (mode != MODE_ALWAYS && !(mode == MODE_CAR && connection(c) == PROJECTION)) restore(c);
+    }
+
     static synchronized void update(Context c, int state, String why) {
         String result;
         if (mainAppRemoved(c)) {

@@ -26,7 +26,7 @@ import io.github.muntashirakon.adb.android.AdbMdns;
 /** Finds this phone's pairing service, takes the code from a notification, and installs the helper. */
 public class SetupService extends Service {
     static final String TAG = "KeepUpSetup", HELPER = "io.github.bgkavinga.keepup.helper";
-    static final int HELPER_VERSION = 2;
+    static final int HELPER_VERSION = 3;
     static volatile String status = "";
     static volatile boolean running;
     private static final String CHANNEL = "setup", CODE = "code", ACTION_CODE = "code";

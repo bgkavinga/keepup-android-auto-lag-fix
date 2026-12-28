@@ -19,6 +19,7 @@ public class EventReceiver extends BroadcastReceiver {
                     boolean boot = Intent.ACTION_BOOT_COMPLETED.equals(action);
                     // A restart always ends the car session; a later connection sends its own event.
                     if (boot && state == RateFix.UNKNOWN) state = RateFix.NONE;
+                    History.record(c, state, boot);
                     RateFix.update(c, state, boot ? "phone restarted"
                             : RateFix.ACTION_CAR.equals(action) ? "car connection changed" : removed ? "KeepUp was uninstalled" : "app updated");
                 } finally {
